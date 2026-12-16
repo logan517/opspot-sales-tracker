@@ -738,6 +738,9 @@ body.drawer-open #trial-drawer-backdrop{opacity:1;pointer-events:auto}
 .lead-av{width:34px;height:34px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
 .lead-text{min-width:0}
 .frozen-chip{font-size:11px;font-weight:600;color:#1d4ed8;background:#e8f0ff;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.lost-chip{font-size:11px;font-weight:600;color:#991b1b;background:#fdecec;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.table-v2 tbody tr.lost-row{background:#fbfaf8}
+.table-v2 tbody tr.lost-row .lead-text{opacity:.6}
 .li-pill{border:none;font:600 12.5px 'DM Sans',sans-serif;color:#4b5563;background:#f1f1ef;padding:3px 9px;border-radius:20px;cursor:pointer;white-space:nowrap}
 .li-pill.on{color:#065f46;background:#dcfce7}
 .msgs-count{border:none;font:500 12.5px 'DM Mono',monospace;background:#eef0ff;color:#3730a3;border-radius:6px;padding:2px 7px;cursor:pointer}
@@ -945,6 +948,64 @@ body.drawer-open #trial-drawer-backdrop{opacity:1;pointer-events:auto}
   .pg-track{margin-bottom:12px}
   .pg-dates span:first-child,.pg-dates span:last-child{display:none}
 }
+
+/* Sales report */
+.rp-controls{flex-wrap:wrap;justify-content:flex-end}
+.rp-controls select{height:34px;border:1px solid var(--border);border-radius:8px;background:var(--white);padding:0 10px;font:500 13px 'DM Sans',sans-serif;color:var(--text);max-width:100%}
+.rp-body{padding:0 28px 28px;display:flex;flex-direction:column;gap:16px;max-width:1100px}
+.rp-lede{font-size:15px;line-height:1.6;color:var(--text);max-width:780px;margin:0}
+.rp-lede b{font-weight:700;color:var(--navy)}
+.rp-h{font-size:15px;font-weight:700;color:var(--navy);margin:4px 0 2px}
+.rp-sub{font-size:12.5px;color:var(--text-muted);margin:0 0 12px;line-height:1.5}
+.rp-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.rp-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.rp-card .k{font-size:12px;color:var(--text-muted)}
+.rp-card .v{font-size:28px;font-weight:500;color:var(--navy);margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.rp-card .d{font-size:12px;color:var(--text-muted)}
+.rp-up{color:#15803d}.rp-down{color:#b91c1c}
+.rp-panel{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:18px 20px}
+.rp-panel h3{font-size:15px;font-weight:700;color:var(--navy);margin:0 0 4px}
+.rp-fn-row{display:grid;grid-template-columns:110px 1fr 48px;align-items:center;gap:12px}
+.rp-fn-row .lbl{font-size:14px;color:var(--text)}
+.rp-fn-row .num{text-align:right;font-size:14px;font-variant-numeric:tabular-nums;color:var(--text)}
+.rp-fn-track{height:22px}
+.rp-fn-bar{height:22px;border-radius:4px;background:#257de0}
+.rp-fn-step{font-size:12.5px;color:var(--text-muted);padding:5px 0 5px 122px}
+.rp-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.rp-table th{font-size:12px;font-weight:500;color:var(--text-muted);text-align:right;padding:8px 10px;border-bottom:1px solid var(--border);white-space:nowrap}
+.rp-table td{padding:9px 10px;text-align:right;border-bottom:1px solid #f2f0ec;white-space:nowrap;color:var(--text)}
+.rp-table td.rp-up{color:#15803d}.rp-table td.rp-down{color:#b91c1c}
+.rp-table th:first-child,.rp-table td:first-child{text-align:left}
+.rp-table tbody tr:last-child td{border-bottom:none}
+.rp-scroll{overflow-x:auto}
+.rp-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--text-muted);margin-bottom:8px}
+.rp-legend span{display:inline-flex;align-items:center;gap:6px}
+.rp-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.rp-chart{position:relative}
+.rp-chart svg{display:block;max-width:100%;height:auto;overflow:visible}
+.rp-tip{position:absolute;pointer-events:none;background:var(--white);border:1px solid var(--border);border-radius:8px;box-shadow:0 4px 14px rgba(15,31,61,.12);padding:8px 10px;font-size:12px;color:var(--text);min-width:130px;z-index:5;white-space:nowrap}
+.rp-tip .t{font-weight:600;color:var(--navy);margin-bottom:4px}
+.rp-tip .r{display:flex;align-items:center;gap:8px;line-height:1.7}
+.rp-tip .r i{width:12px;height:2px;border-radius:1px;display:inline-block;flex-shrink:0}
+.rp-tip .r b{font-variant-numeric:tabular-nums;min-width:18px}
+.rp-details summary{cursor:pointer;font-size:12.5px;color:var(--text-muted);margin-top:10px}
+.rp-details[open] summary{margin-bottom:8px}
+.rp-defs{font-size:12.5px;color:var(--text-muted);line-height:1.55}
+.rp-defs ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;max-width:780px}
+.rp-empty{font-size:13px;color:var(--text-muted);padding:24px 0;text-align:center}
+.rp-foot{font-size:12px;color:var(--text-muted);text-align:center;margin:0}
+@media (max-width:860px){
+  .rp-body{padding:0 16px 20px}
+  .rp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rp-panel{padding:16px}
+  .rp-fn-row{grid-template-columns:84px 1fr 36px;gap:8px}
+  .rp-fn-step{padding-left:92px}
+  #page-report .page-topbar{flex-direction:column;align-items:stretch;gap:10px}
+  #page-report .page-scroll{flex:none;overflow:visible}
+  .rp-controls{justify-content:flex-start;width:100%}
+  .rp-controls select{flex:1 1 140px;min-width:0}
+  .rp-table th,.rp-table td{padding:8px 6px}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 </head>
@@ -962,6 +1023,7 @@ body.drawer-open #trial-drawer-backdrop{opacity:1;pointer-events:auto}
   <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
   <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></symbol>
   <symbol id="i-pound" viewBox="0 0 24 24"><path d="M18 7c0-5.333-8-5.333-8 0"/><path d="M10 7v14"/><path d="M6 21h12"/><path d="M6 13h10"/></symbol>
   <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
@@ -1041,6 +1103,9 @@ body.drawer-open #trial-drawer-backdrop{opacity:1;pointer-events:auto}
     <div class="nav-item-left"><svg class="ico nav-ico"><use href="#i-file"/></svg> Templates</div>
     <span class="nav-badge" id="badge-templates">0</span>
   </div>
+  <div class="nav-item" data-page="report" onclick="navigate('report')">
+    <div class="nav-item-left"><svg class="ico nav-ico"><use href="#i-funnel"/></svg> Sales report</div>
+  </div>
 
   <div class="nav-section-label-v2">Trials</div>
   <div class="nav-item" data-page="trials" onclick="navigate('trials')">
@@ -1095,6 +1160,22 @@ body.drawer-open #trial-drawer-backdrop{opacity:1;pointer-events:auto}
     </div>
   </div>
 
+  <!-- SALES REPORT PAGE -->
+  <div class="page" id="page-report">
+    <div class="page-topbar">
+      <div class="ptb-left"><h1>Sales report</h1><span class="region-pill" id="report-region-pill">All regions</span></div>
+      <div class="ptb-right rp-controls">
+        <div class="seg" id="rp-gran" role="group" aria-label="Report by week or month">
+          <button type="button" data-v="week" class="on" aria-pressed="true" onclick="setReportGran('week')">Week</button>
+          <button type="button" data-v="month" aria-pressed="false" onclick="setReportGran('month')">Month</button>
+        </div>
+        <select id="rp-period" onchange="setReportPeriod(this.value)" aria-label="Report period"></select>
+        <select id="rp-person" onchange="setReportPerson(this.value)" aria-label="Whose deals"></select>
+      </div>
+    </div>
+    <div class="page-scroll"><div class="rp-body" id="report-body"></div></div>
+  </div>
+
   <!-- OUTREACH PAGE -->
   <div class="page" id="page-outreach">
     <div class="page-topbar">
@@ -1144,6 +1225,7 @@ body.drawer-open #trial-drawer-backdrop{opacity:1;pointer-events:auto}
         <span class="bb-count" id="outreach-bulk-count">0 selected</span>
         <button class="btn-bulk" onclick="bulkAssignOwner('outreach')">Assign owner</button>
         <button class="btn-bulk" onclick="bulkPromote('outreach','qualified')">→ Qualified</button>
+        <button class="btn-bulk" onclick="bulkMarkLost('outreach')">Mark lost</button>
         <button class="btn-bulk" onclick="bulkExport('outreach')">Export</button>
         <button class="btn-bulk btn-bulk-danger" onclick="bulkDelete('outreach')">Delete</button>
         <button class="btn-bulk" style="margin-left:auto;background:rgba(255,255,255,.08)" onclick="clearSelection('outreach')">✕ Clear</button>
@@ -1199,6 +1281,7 @@ body.drawer-open #trial-drawer-backdrop{opacity:1;pointer-events:auto}
         <span class="bb-count" id="qualified-bulk-count">0 selected</span>
         <button class="btn-bulk" onclick="bulkAssignOwner('qualified')">Assign owner</button>
         <button class="btn-bulk" onclick="bulkPromote('qualified','discovery')">→ Discovery</button>
+        <button class="btn-bulk" onclick="bulkMarkLost('qualified')">Mark lost</button>
         <button class="btn-bulk" onclick="bulkExport('qualified')">Export</button>
         <button class="btn-bulk btn-bulk-danger" onclick="bulkDelete('qualified')">Delete</button>
         <button class="btn-bulk" style="margin-left:auto;background:rgba(255,255,255,.08)" onclick="clearSelection('qualified')">✕ Clear</button>
@@ -1254,6 +1337,7 @@ body.drawer-open #trial-drawer-backdrop{opacity:1;pointer-events:auto}
         <span class="bb-count" id="discovery-bulk-count">0 selected</span>
         <button class="btn-bulk" onclick="bulkAssignOwner('discovery')">Assign owner</button>
         <button class="btn-bulk" onclick="bulkPromote('discovery','trial')">→ Trial</button>
+        <button class="btn-bulk" onclick="bulkMarkLost('discovery')">Mark lost</button>
         <button class="btn-bulk" onclick="bulkExport('discovery')">Export</button>
         <button class="btn-bulk btn-bulk-danger" onclick="bulkDelete('discovery')">Delete</button>
         <button class="btn-bulk" style="margin-left:auto;background:rgba(255,255,255,.08)" onclick="clearSelection('discovery')">✕ Clear</button>
@@ -1537,6 +1621,31 @@ body.drawer-open #trial-drawer-backdrop{opacity:1;pointer-events:auto}
   </div>
 </div>
 
+<!-- LEAD LOST MODAL -->
+<div class="modal-overlay" id="lost-modal">
+  <div class="modal" style="width:420px">
+    <div class="modal-header">
+      <h2 id="lost-modal-title">Mark as lost</h2>
+      <button class="modal-close" onclick="closeModal('lost-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p id="lost-modal-text" style="font-size:13px;color:var(--text-muted);margin-bottom:14px"></p>
+      <div class="form-group">
+        <label for="lost-reason">Main reason *</label>
+        <select id="lost-reason"></select>
+      </div>
+      <div class="form-group">
+        <label for="lost-note">Note (optional)</label>
+        <input type="text" id="lost-note" placeholder="e.g. Signed with another provider last month">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('lost-modal')">Cancel</button>
+      <button class="btn btn-primary" id="lost-confirm-btn">Mark as lost</button>
+    </div>
+  </div>
+</div>
+
 <!-- TEMPLATE MODAL -->
 <div class="modal-overlay" id="template-modal">
   <div class="modal" style="max-width:540px">
@@ -1731,6 +1840,8 @@ const LEGACY_CLAIMS_KEY = 'opspot_claims_v2';
 const DRIVE_UPLOAD_URL = 'https://script.google.com/macros/s/AKfycby1qZgxXJWtkuFLMc6gK0kKuAiFQRUf4xrHbX8S7f9j1chSkYgwNh7VhozIWH0NHLz0/exec';
 const TEAM_RENAMES = {Innovalus: 'GCC'};   // old name → current name
 const DEFAULT_LOSS_REASONS = ['Price','Results not strong enough','No budget or bad timing','Chose a competitor','Went quiet','Operational issues','Other'];
+// Reasons a lead is lost before it reaches a trial (Outreach, Qualified, Discovery)
+const DEFAULT_LEAD_LOSS_REASONS = ['No response','Not a fit','Wrong contact','No budget','Bad timing','Chose a competitor','Other'];
 
 let DB = {
   contacts: [], trials: [],
@@ -1743,6 +1854,7 @@ let DB = {
   vatEnabled: false,
   competitors: ['GCC','Dagaz'],
   lossReasons: [...DEFAULT_LOSS_REASONS],
+  leadLossReasons: [...DEFAULT_LEAD_LOSS_REASONS],
 };
 
 // Contact stages: outreach → qualified → discovery → trials → onboarding
@@ -1818,7 +1930,7 @@ const COLLECTIONS = {
   siteCountLog:'siteCount', invoices:'invoice',
 };
 const KIND_TO_COLL = Object.fromEntries(Object.entries(COLLECTIONS).map(([c,k])=>[k,c]));
-const SETTINGS_FIELDS = ['vatEnabled','competitors','lossReasons'];
+const SETTINGS_FIELDS = ['vatEnabled','competitors','lossReasons','leadLossReasons'];
 
 const Sync = {
   base: new Map(),   // key → {kind,id,json,version,deleted}: last copy known to be on the server
@@ -2791,6 +2903,7 @@ function renderCurrentPage() {
   else if (currentPage === 'invoicing') renderInvoicing();
   else if (currentPage === 'maintenance') renderMaintenance();
   else if (currentPage === 'dashboard') renderDashboard();
+  else if (currentPage === 'report') renderReport();
   if (openTrialId) refreshTrialDrawer();
 }
 
@@ -2811,8 +2924,10 @@ function deduplicateById(arr) {
   return out;
 }
 
-function getContactsByStage(stage) {
-  let list = DB.contacts.filter(c => c.stage === stage);
+// Lost leads stay on their stage (so the Sales report knows where they were lost)
+// but drop out of every working list unless asked for
+function getContactsByStage(stage, includeLost) {
+  let list = DB.contacts.filter(c => c.stage === stage && (includeLost || !c.lost));
   if (activeRegion !== 'all') list = list.filter(c => c.region === activeRegion);
   return list;
 }
@@ -2875,7 +2990,7 @@ function updateBrandDatalist() {
 
 // ===================== BADGES =====================
 function updateAllBadges() {
-  const byStage = s => DB.contacts.filter(c=>c.stage===s).length;
+  const byStage = s => DB.contacts.filter(c=>c.stage===s&&!c.lost).length;
   document.getElementById('badge-outreach').textContent = byStage('outreach');
   document.getElementById('badge-qualified').textContent = byStage('qualified');
   document.getElementById('badge-discovery').textContent = byStage('discovery');
@@ -2887,10 +3002,10 @@ function updateAllBadges() {
   if (tplBadge) tplBadge.textContent = (DB.templates||[]).length + (DB.onboardingTemplates||[]).length + (DB.csTemplates||[]).length;
 
   // Follow-ups badge: overdue outreach contacts (not frozen)
-  const outreach = DB.contacts.filter(c=>c.stage==='outreach'&&!c.frozen);
+  const outreach = DB.contacts.filter(c=>c.stage==='outreach'&&!c.frozen&&!c.lost);
   const overdueF = outreach.filter(c=>{const d=lastMsgDate(c);return c.messages>0&&d&&daysSince(d)>=14;});
   const todayStr = today();
-  const reminderOv = DB.contacts.filter(c=>c.followUpDate&&c.followUpDate<=todayStr&&!c.frozen).length;
+  const reminderOv = DB.contacts.filter(c=>c.followUpDate&&c.followUpDate<=todayStr&&!c.frozen&&!c.lost).length;
   const fuCount = overdueF.length + reminderOv;
   const fuBadge = document.getElementById('badge-followups');
   if (fuCount>0) { fuBadge.textContent=fuCount; fuBadge.style.display=''; fuBadge.className='nav-badge red'; }
@@ -2925,14 +3040,15 @@ function updateAllBadges() {
 // Quick filters on the Sales tables: views of data already in the tracker
 const quickFilter = {outreach:'all', qualified:'all', discovery:'all'};
 const QF_DEFS = [
-  ['all', 'All', c => !c.frozen],
-  ['chase', 'Needs a chase', c => { if (c.frozen || !(msgCount(c) > 0)) return false; const d = lastMsgDate(c); return !!d && daysSince(d) >= 14; }],
-  ['new', 'Not messaged', c => !c.frozen && msgCount(c) === 0],
-  ['frozen', 'Frozen', c => !!c.frozen],
+  ['all', 'All', c => !c.frozen && !c.lost],
+  ['chase', 'Needs a chase', c => { if (c.frozen || c.lost || !(msgCount(c) > 0)) return false; const d = lastMsgDate(c); return !!d && daysSince(d) >= 14; }],
+  ['new', 'Not messaged', c => !c.frozen && !c.lost && msgCount(c) === 0],
+  ['frozen', 'Frozen', c => !!c.frozen && !c.lost],
+  ['lost', 'Lost', c => !!c.lost],
 ];
 function setQuickFilter(stage, key) { quickFilter[stage] = key; renderStage(stage); }
 function renderStage(stage) {
-  let list = getContactsByStage(stage);
+  let list = getContactsByStage(stage, true);
   const q = document.getElementById(`${stage}-search`)?.value||'';
   const sectorF = document.getElementById(`${stage}-sector-filter`)?.value||'';
   const sortV = document.getElementById(`${stage}-sort`)?.value||'newest';
@@ -2947,8 +3063,8 @@ function renderStage(stage) {
   const qfKey = quickFilter[stage] || 'all';
   const qfEl = document.getElementById(`${stage}-qf`);
   if (qfEl) qfEl.innerHTML = QF_DEFS.map(([k, label, fn]) => `<button type="button" class="${k === qfKey ? 'on' : ''}${k === 'chase' ? ' chase' : ''}" aria-pressed="${k === qfKey}" onclick="setQuickFilter('${stage}','${k}')">${label} <span>${list.filter(fn).length}</span></button>`).join('');
-  const active = list.filter(c => !c.frozen);
-  const frozenCount = list.length - active.length;
+  const active = list.filter(c => !c.frozen && !c.lost);
+  const frozenCount = list.filter(c => c.frozen && !c.lost).length;
   list = sortContacts(list.filter((QF_DEFS.find(d => d[0] === qfKey) || QF_DEFS[0])[2]), sortV);
 
   updateOwnerFilter(`${stage}-owner-filter`, getContactsByStage(stage));
@@ -2956,7 +3072,9 @@ function renderStage(stage) {
   const rp = document.getElementById(`${stage}-region-pill`);
   if (rp) rp.textContent = activeRegion==='all'?'All regions':displayRegion(activeRegion);
   const cl = document.getElementById(`${stage}-count-label`);
-  if (cl) cl.textContent = `Showing ${list.length} of ${active.length} lead${active.length!==1?'s':''}` + (qfKey !== 'frozen' && frozenCount ? ` · ${frozenCount} frozen hidden` : '');
+  if (cl) cl.textContent = qfKey === 'lost'
+    ? `${list.length} lost lead${list.length!==1?'s':''} at this stage`
+    : `Showing ${list.length} of ${active.length} lead${active.length!==1?'s':''}` + (qfKey !== 'frozen' && frozenCount ? ` · ${frozenCount} frozen hidden` : '');
 
   const mvBtn = document.getElementById(`${stage}-myview-btn`);
   if (mvBtn) mvBtn.classList.toggle('active', myViewActive[stage]);
@@ -3000,11 +3118,22 @@ function renderStageCards(tbody, list, stage) {
   let box = wrap.nextElementSibling;
   if (!box || !box.classList.contains('mcards')) { box = document.createElement('div'); box.className = 'mcards'; wrap.after(box); }
   if (!isPhone()) { box.innerHTML = ''; return; }
-  if (!list.length) { box.innerHTML = `<div class="empty-state"><p>No contacts here yet</p></div>`; return; }
+  if (!list.length) { box.innerHTML = `<div class="empty-state"><p>${quickFilter[stage] === 'lost' ? 'No lost leads at this stage' : 'No contacts here yet'}</p></div>`; return; }
   const next = {outreach:['qualified','Qualified'], qualified:['discovery','Discovery']}[stage];
   const limit = mcardLimit[stage] || 50;
   box.innerHTML = list.slice(0, limit).map(c => {
     const last = lastMsgDate(c), age = last ? daysSince(last) : null;
+    if (c.lost) return `<div class="mcard frozen">
+      <div class="mcard-top" onclick="openEditContact(${c.id})">
+        <div class="grow"><div class="mcard-brand">${esc(c.brand)}</div><div class="mcard-sub">${esc(c.contact || '')}${c.role ? ' · ' + esc(c.role) : ''}</div></div>
+      </div>
+      <div class="mcard-tags">${lostChip(c)}</div>
+      <div class="mcard-meta">${c.owner ? esc(c.owner) : ''}</div>
+      <div class="mcard-actions">
+        <button class="btn btn-sm btn-secondary" onclick="openMsgHistory(${c.id})">Messages</button>
+        <button class="btn btn-sm btn-secondary" onclick="reopenContact(${c.id})">Reopen</button>
+      </div>
+    </div>`;
     const cls = c.frozen ? 'frozen' : (c.messages > 0 && age >= 14) ? 'overdue' : (c.messages > 0 && age >= 10) ? 'duesoon' : '';
     return `<div class="mcard ${cls}">
       <div class="mcard-top" onclick="openEditContact(${c.id})">
@@ -3019,6 +3148,7 @@ function renderStageCards(tbody, list, stage) {
         ${stage === 'discovery' ? `<button class="btn btn-sm btn-teal" onclick="promoteToTrial(${c.id})">→ Trial</button>` : ''}
         <button class="btn btn-sm btn-secondary" onclick="openEditContact(${c.id})">Edit</button>
         <button class="btn btn-sm btn-secondary" onclick="${c.frozen ? `unfreezeContact(${c.id})` : `openFreezeModal(${c.id})`}">${c.frozen ? 'Unfreeze' : 'Freeze'}</button>
+        <button class="btn btn-sm btn-secondary" onclick="openLostModal(${c.id})">Lost</button>
       </div>
     </div>`;
   }).join('') + (list.length > limit ? `<button class="tcol-more" onclick="mcardLimit['${stage}']=${limit + 50};renderStage('${stage}')">Show ${Math.min(50, list.length - limit)} more (${list.length - limit} left)</button>` : '');
@@ -3031,7 +3161,7 @@ function renderStageTable(tbodyId, list, stage) {
 
 
   if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="13"><div class="empty-state"><p>No contacts here yet</p></div></td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="13"><div class="empty-state"><p>${quickFilter[stage] === 'lost' ? 'No lost leads at this stage' : 'No contacts here yet'}</p></div></td></tr>`;
     return;
   }
 
@@ -3046,6 +3176,7 @@ function renderStageTable(tbodyId, list, stage) {
       else if (age>=10) rowClass='due-soon';
     }
     if (c.frozen) rowClass = 'frozen-row';
+    if (c.lost) rowClass = 'lost-row';
 
     const liIn = c.linkedin==='Yes';
     const hasUrl = !!(c.linkedinUrl&&c.linkedinUrl.trim());
@@ -3067,7 +3198,8 @@ function renderStageTable(tbodyId, list, stage) {
           <div class="lead-brand ie" onclick="inlineEdit(this,'contacts',${c.id},'brand')" data-ph="Add brand">${esc(c.brand)}</div>
           <div class="lead-sub"><span class="ie" onclick="inlineEdit(this,'contacts',${c.id},'contact')" data-ph="Add name">${esc(c.contact)}</span><span class="lead-dot">·</span><span class="ie lead-role" onclick="inlineEdit(this,'contacts',${c.id},'role')" data-ph="Add role">${esc(c.role)}</span></div>
         </div>
-        ${c.frozen ? `<span class="frozen-chip" title="${esc(c.frozenReason||'')}${c.frozenAt?' (frozen '+c.frozenAt+')':''}">Frozen${c.frozenReason?' · '+esc(c.frozenReason.substring(0,24)):''}</span>` : ''}
+        ${c.frozen && !c.lost ? `<span class="frozen-chip" title="${esc(c.frozenReason||'')}${c.frozenAt?' (frozen '+c.frozenAt+')':''}">Frozen${c.frozenReason?' · '+esc(c.frozenReason.substring(0,24)):''}</span>` : ''}
+        ${c.lost ? lostChip(c) : ''}
       </div></td>
       <td class="td-loc">
         <div class="ie" onclick="inlineEdit(this,'contacts',${c.id},'location')" data-ph="Add location">${esc(c.location)}</div>
@@ -3083,8 +3215,9 @@ function renderStageTable(tbodyId, list, stage) {
           <button class="act-btn" type="button" title="Message history" aria-label="Message history" onclick="openMsgHistory(${c.id})">${icon('mail')}</button>
           <button class="act-btn" type="button" title="Edit contact" aria-label="Edit contact" onclick="openEditContact(${c.id})">${icon('edit')}</button>
           <button class="act-btn" type="button" title="More actions" aria-label="More actions" aria-haspopup="menu" onclick="openRowMenu(event,${c.id})">${icon('dots')}</button>
-          ${promoteTo?`<button class="act-promote" type="button" onclick="promoteContact(${c.id},'${promoteTo[0]}')">${promoteTo[1]} →</button>`:''}
-          ${stage==='discovery'?`<button class="act-promote teal" type="button" onclick="promoteToTrial(${c.id})">Trial →</button>`:''}
+          ${c.lost?`<button class="act-promote" type="button" onclick="reopenContact(${c.id})">Reopen</button>`:''}
+          ${promoteTo&&!c.lost?`<button class="act-promote" type="button" onclick="promoteContact(${c.id},'${promoteTo[0]}')">${promoteTo[1]} →</button>`:''}
+          ${stage==='discovery'&&!c.lost?`<button class="act-promote teal" type="button" onclick="promoteToTrial(${c.id})">Trial →</button>`:''}
         </div>
       </td>
     </tr>`;
@@ -3103,8 +3236,12 @@ function openRowMenu(ev, id) {
   const m = document.createElement('div');
   m.id = 'row-menu'; m.className = 'row-menu'; m.setAttribute('role', 'menu'); m.dataset.id = String(id);
   const item = (label, fn, cls = '') => `<button type="button" role="menuitem" class="${cls}" onclick="closeRowMenu();${fn}">${label}</button>`;
-  m.innerHTML = ((DB.templates||[]).length ? item(`${icon('send')} Send from template`, `openUseTemplate(${c.id})`) : '')
+  const canLose = ['outreach','qualified','discovery'].includes(c.stage);
+  m.innerHTML = c.lost
+    ? item(`${icon('arrow')} Reopen lead`, `reopenContact(${c.id})`) + item(`${icon('trash')} Delete contact`, `deleteContact(${c.id})`, 'danger')
+    : ((DB.templates||[]).length ? item(`${icon('send')} Send from template`, `openUseTemplate(${c.id})`) : '')
     + (c.frozen ? item(`${icon('snow')} Unfreeze`, `unfreezeContact(${c.id})`) : item(`${icon('snow')} Freeze`, `openFreezeModal(${c.id})`))
+    + (canLose ? item(`${icon('x')} Mark as lost`, `openLostModal(${c.id})`) : '')
     + item(`${icon('trash')} Delete contact`, `deleteContact(${c.id})`, 'danger');
   document.body.appendChild(m);
   const mh = m.offsetHeight, mw = m.offsetWidth;
@@ -3155,10 +3292,66 @@ function unfreezeContact(id) {
   toast(`${c.brand} unfrozen`,'success');
 }
 
+// ===================== LOST LEADS =====================
+// A lost lead keeps its stage, so the Sales report can show where leads drop out.
+function lostChip(c) {
+  return `<span class="lost-chip" title="${esc(c.lostReason||'')}${c.lostAt?' (lost '+c.lostAt+')':''}">Lost${c.lostReason?' · '+esc(c.lostReason.substring(0,24)):''}</span>`;
+}
+function leadLossReasons() { return (DB.leadLossReasons && DB.leadLossReasons.length) ? DB.leadLossReasons : DEFAULT_LEAD_LOSS_REASONS; }
+function openLostModal(id, bulkStage) {
+  const ids = bulkStage ? [...(selectedIds[bulkStage]||[])] : [id];
+  const list = ids.map(i => DB.contacts.find(x=>String(x.id)===String(i))).filter(c => c && !c.lost);
+  if (!list.length) return toast(bulkStage ? 'The selected leads are already lost' : 'Lead not found', 'error');
+  const one = list.length === 1 ? list[0] : null;
+  document.getElementById('lost-modal-title').textContent = one ? `Mark as lost: ${one.brand || one.contact || ''}` : `Mark ${list.length} leads as lost`;
+  document.getElementById('lost-modal-text').textContent = `${one ? 'This lead leaves' : 'These leads leave'} your ${STAGE_LABELS[list[0].stage] || ''} list and ${one ? 'counts' : 'count'} as lost at that stage in the Sales report. You can reopen ${one ? 'it' : 'them'} from the Lost filter at any time.`;
+  document.getElementById('lost-reason').innerHTML = '<option value="">Choose a reason</option>' + leadLossReasons().map(r => `<option>${esc(r)}</option>`).join('');
+  document.getElementById('lost-note').value = '';
+  document.getElementById('lost-confirm-btn').onclick = () => doMarkLost(list.map(c => c.id), bulkStage);
+  openModal('lost-modal');
+}
+function bulkMarkLost(stage) { if ((selectedIds[stage]||new Set()).size) openLostModal(null, stage); }
+function doMarkLost(ids, bulkStage) {
+  const reason = document.getElementById('lost-reason').value;
+  if (!reason) return toast('Choose the main reason it was lost', 'error');
+  const note = document.getElementById('lost-note').value.trim();
+  const list = ids.map(i => DB.contacts.find(x=>String(x.id)===String(i))).filter(c => c && !c.lost);
+  list.forEach(c => {
+    markContactLost(c, reason, note);
+    logActivity('updated', `${c.contact||c.brand} marked as lost at ${STAGE_LABELS[c.stage]||c.stage}: ${reason}`);
+  });
+  saveToStorage();
+  closeModal('lost-modal');
+  if (bulkStage) clearSelection(bulkStage);
+  renderCurrentPage();
+  toast(list.length === 1 ? `${esc(list[0].brand || list[0].contact)} marked as lost` : `${list.length} leads marked as lost`);
+}
+function markContactLost(c, reason, note) {
+  c.lost = true; c.lostAt = today(); c.lostReason = reason; c.lostNote = note || '';
+  c.frozen = false; c.frozenReason = '';
+  if (!c.stageHistory) c.stageHistory = [];
+  c.stageHistory.push({stage:'Lost', date:today(), note: reason + (note ? '. ' + note : '')});
+}
+function clearLost(c, note) {
+  c.lost = false; c.lostAt = ''; c.lostReason = ''; c.lostNote = '';
+  if (!c.stageHistory) c.stageHistory = [];
+  c.stageHistory.push({stage:'Reopened', date:today(), note: note || 'Lead reopened'});
+}
+function reopenContact(id) {
+  const c = DB.contacts.find(x=>String(x.id)===String(id));
+  if (!c || !c.lost) return;
+  clearLost(c);
+  logActivity('updated', `${c.contact||c.brand} reopened`);
+  saveToStorage();
+  renderCurrentPage();
+  toast(`${esc(c.brand || c.contact)} reopened`, 'success');
+}
+
 // ===================== PROMOTE CONTACT =====================
 function promoteContact(id, targetStage) {
   const c = DB.contacts.find(x=>String(x.id)===String(id));
   if (!c) return;
+  if (c.lost) clearLost(c, 'Reopened and moved on');
   const prev = c.stage;
   c.stage = targetStage;
   if (!c.stageHistory) c.stageHistory=[];
@@ -3236,7 +3429,7 @@ function saveContact() {
     }
     toast('Contact updated','success');
   } else {
-    const c = {id: newNumId(), ...getContactFormData(), messageLog:[], addedAt:Date.now(),
+    const c = {id: newNumId(), ...getContactFormData(), messageLog:[], addedAt:Date.now(), createdBy: currentUser(),
       stageHistory:[{stage: STAGE_LABELS[stage]||stage, date:today(), note:'Contact created'}]};
     if (c.messages>0) for(let i=0;i<c.messages;i++) c.messageLog.push({date:today(),note:'Message sent',type:'message'});
     DB.contacts.push(c);
@@ -4737,7 +4930,7 @@ function renderFollowups() {
   const fuQ = ((document.getElementById('followup-search')||{}).value||'').toLowerCase();
   const matchesFuQ = c => !fuQ || (c.brand||'').toLowerCase().includes(fuQ) || (c.contact||'').toLowerCase().includes(fuQ);
   // Only outreach contacts, not frozen
-  const outreach = DB.contacts.filter(c=>c.stage==='outreach'&&!c.frozen&&matchesFuQ(c));
+  const outreach = DB.contacts.filter(c=>c.stage==='outreach'&&!c.frozen&&!c.lost&&matchesFuQ(c));
   const region = activeRegion;
   const list = region==='all'?outreach:outreach.filter(c=>c.region===region);
 
@@ -4746,7 +4939,7 @@ function renderFollowups() {
   const connected = list.filter(c=>c.linkedin==='Yes'&&(!c.messages||c.messages===0));
   const notConnected = list.filter(c=>c.linkedin!=='Yes'&&(!c.messages||c.messages===0));
 
-  const frozen = DB.contacts.filter(c=>c.frozen&&matchesFuQ(c));
+  const frozen = DB.contacts.filter(c=>c.frozen&&!c.lost&&matchesFuQ(c));
   document.getElementById('followup-metrics').innerHTML = `
     ${mchip('Overdue (14+ days)',overdue.length,'red')}
     ${mchip('Due soon (10–13d)',dueSoon.length,'amber')}
@@ -4759,7 +4952,7 @@ function renderFollowups() {
   scroll.innerHTML = '';
 
   const todayStr = today();
-  const reminders = DB.contacts.filter(c=>c.followUpDate&&!c.frozen&&matchesFuQ(c)).sort((a,b)=>a.followUpDate.localeCompare(b.followUpDate));
+  const reminders = DB.contacts.filter(c=>c.followUpDate&&!c.frozen&&!c.lost&&matchesFuQ(c)).sort((a,b)=>a.followUpDate.localeCompare(b.followUpDate));
   if (reminders.length) {
     const remDiv = document.createElement('div');
     remDiv.className = 'followup-section';
@@ -4846,7 +5039,7 @@ function renderOverview() {
 function renderAlerts() {
   const now = new Date();
   const overdueFollowups = DB.contacts.filter(c=>{
-    if (c.stage!=='outreach'||c.frozen) return false;
+    if (c.stage!=='outreach'||c.frozen||c.lost) return false;
     const d=lastMsgDate(c);
     return c.messages>0&&d&&daysSince(d)>=14;
   });
@@ -4869,9 +5062,9 @@ function renderAlerts() {
 }
 
 function renderDashMetrics() {
-  const outreach = DB.contacts.filter(c=>c.stage==='outreach');
-  const qualified = DB.contacts.filter(c=>c.stage==='qualified');
-  const discovery = DB.contacts.filter(c=>c.stage==='discovery');
+  const outreach = DB.contacts.filter(c=>c.stage==='outreach'&&!c.lost);
+  const qualified = DB.contacts.filter(c=>c.stage==='qualified'&&!c.lost);
+  const discovery = DB.contacts.filter(c=>c.stage==='discovery'&&!c.lost);
   const trials = DB.trials;
   const onboarding = DB.onboardingGroups||[];
   const active = trials.filter(t=>t.status==='Active');
@@ -4915,7 +5108,7 @@ function renderDashMetrics() {
 }
 
 function renderDetailCards() {
-  const allContacts = DB.contacts;
+  const allContacts = DB.contacts.filter(c=>!c.lost);
   const outreach = allContacts.filter(c=>c.stage==='outreach');
   const qualified = allContacts.filter(c=>c.stage==='qualified');
   const discovery = allContacts.filter(c=>c.stage==='discovery');
@@ -5063,6 +5256,7 @@ function bulkPromote(fromStage, toStage) {
   ids.forEach(id=>{
     const c=DB.contacts.find(x=>String(x.id)===String(id));
     if (c&&c.stage===fromStage) {
+      if (c.lost) clearLost(c, 'Reopened and moved on');
       c.stage=toStage==='trial'?'discovery':toStage; // trial goes through modal
       if (!c.stageHistory) c.stageHistory=[];
       c.stageHistory.push({stage:STAGE_LABELS[toStage==='trial'?'discovery':toStage]||toStage, date:today(), note:`Bulk moved from ${STAGE_LABELS[fromStage]}`});
@@ -5116,7 +5310,7 @@ function exportCSV(type) {
       });
     });
   } else {
-    list=DB.contacts.filter(c=>c.stage===type);
+    list=DB.contacts.filter(c=>c.stage===type&&!c.lost);
     headers=['Brand','Contact','Role','Location','Region','Sector','LinkedIn','Messages','Owner','Notes'];
     rows=list.map(c=>[c.brand,c.contact,c.role,c.location,c.region,c.sector,c.linkedin,c.messages,c.owner,c.notes]);
   }
@@ -5176,6 +5370,7 @@ function renderMsgModalBody(c, activeTab) {
       ${mchip('Last entry',lastMsgDate(c)?fmtDate(lastMsgDate(c)):'-')}
       ${mchip('Stage',STAGE_LABELS[c.stage]||c.stage)}
       ${c.frozen?mchip('Status','❄️ Frozen',''):''}
+      ${c.lost?mchip('Status','Lost'+(c.lostReason?' · '+esc(c.lostReason):''),'red'):''}
     </div>
     ${tabHtml}
     ${content}
@@ -6182,6 +6377,358 @@ function _renderMxDetail() {
 let _dbRange = 6; // months to show in dashboard: 3 | 6 | 12 | 0=all
 function dbSetRange(n) { _dbRange = n; renderDashboard(); }
 
+// ===================== SALES REPORT =====================
+// Weekly or monthly sales funnel, built only from data already in the tracker.
+// It never writes anything. Stage dates are reliable from go-live on 9 Nov 2026,
+// so anything dated earlier is left out.
+const REPORT_START = '2026-11-09';
+const RP_STAGES = ['outreach','qualified','discovery','trials','onboarding'];
+const RP_COLORS = {outreach:'#257de0', qualified:'#f47230', discovery:'#00b894', trials:'#f2a600', onboarding:'#ee7fac'};
+const RP_LABEL_TO_STAGE = {outreach:'outreach', qualified:'qualified', discovery:'discovery', trial:'trials', trials:'trials', onboarding:'onboarding'};
+const RP = {gran:'week', period:'', person:''};
+
+function rpDay(ds) { const [y, m, d] = ds.split('-').map(Number); return Date.UTC(y, m - 1, d) / 864e5; }
+function rpIso(n) { return new Date(n * 864e5).toISOString().slice(0, 10); }
+function rpDate(v) {
+  if (v === undefined || v === null || v === '') return '';
+  if (typeof v === 'number' || /^\d{10,}$/.test(String(v))) {
+    const d = new Date(+v); if (isNaN(d)) return '';
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  const m = /^(\d{4}-\d{2}-\d{2})/.exec(String(v)); return m ? m[1] : '';
+}
+function rpWeek(ds) { const n = rpDay(ds); return rpIso(n - ((n + 3) % 7)); }   // Monday of that week
+function rpKey(ds) { return RP.gran === 'month' ? ds.slice(0, 7) : rpWeek(ds); }
+function rpPeriods() {
+  const out = [], end = rpKey(today());
+  if (RP.gran === 'month') {
+    let [y, m] = REPORT_START.slice(0, 7).split('-').map(Number);
+    for (let guard = 0; guard < 600; guard++) {
+      const k = `${y}-${String(m).padStart(2, '0')}`; out.push(k);
+      if (k >= end) break;
+      if (++m > 12) { m = 1; y++; }
+    }
+    return out.slice(-12);
+  }
+  for (let n = rpDay(rpWeek(REPORT_START)); rpIso(n) <= end; n += 7) out.push(rpIso(n));
+  if (!out.length) out.push(end);
+  return out.slice(-13);
+}
+function rpLabel(k, long) {
+  if (RP.gran === 'month') {
+    const [y, m] = k.split('-').map(Number);
+    return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('en-GB', {month: long ? 'long' : 'short', year: 'numeric', timeZone: 'UTC'});
+  }
+  return new Date(rpDay(k) * 864e5).toLocaleDateString('en-GB', long ? {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'} : {day: 'numeric', month: 'short', timeZone: 'UTC'});
+}
+function rpPartial(k) {
+  if (k === rpKey(today())) return ' (so far)';
+  if (RP.gran === 'month' && k === REPORT_START.slice(0, 7)) return ' (from ' + fmtShort(REPORT_START) + ')';
+  return '';
+}
+
+// One entry per deal: the date it first reached each stage, where it was lost,
+// and the person it is credited to (whoever created the contact).
+function rpDeals() {
+  const deals = [], byContact = new Map();
+  const idx = s => RP_STAGES.indexOf(s);
+  DB.contacts.forEach(c => {
+    const d = {kind: 'contact', who: String(c.createdBy || c.owner || '').trim() || 'Unassigned', region: c.region || '', at: {}, lost: null};
+    const set = (s, ds) => { if (ds && (!d.at[s] || ds < d.at[s])) d.at[s] = ds; };
+    // Stages skipped on the way (added straight into Qualified, Outreach straight to Discovery)
+    // count as passed through on the same day
+    const fill = (fromIdx, toIdx, ds) => { for (let i = fromIdx + 1; i < toIdx; i++) set(RP_STAGES[i], ds); };
+    let cur = null, seen = false;
+    (c.stageHistory || []).forEach(h => {
+      const s = RP_LABEL_TO_STAGE[String(h.stage || '').toLowerCase()], ds = rpDate(h.date);
+      if (!s || !ds) return;
+      const note = String(h.note || '');
+      if (/contact created/i.test(note)) fill(-1, idx(s), ds);
+      else {
+        const m = /moved from (\w+)/i.exec(note);
+        const from = m ? RP_LABEL_TO_STAGE[m[1].toLowerCase()] : cur;
+        if (from && idx(s) > idx(from) + 1) fill(idx(from), idx(s), ds);
+      }
+      set(s, ds); cur = s; seen = true;
+    });
+    if (!seen && c.stage === 'outreach') set('outreach', rpDate(c.addedAt));
+    if (c.lost && ['outreach', 'qualified', 'discovery'].includes(c.stage)) d.lost = {stage: c.stage, date: rpDate(c.lostAt)};
+    byContact.set(String(c.id), d);
+    deals.push(d);
+  });
+  DB.trials.forEach(t => {
+    let d = t.contactId != null && t.contactId !== '' ? byContact.get(String(t.contactId)) : null;
+    if (!d) { d = {kind: 'trial', who: String(t.createdBy || t.owner || '').trim() || 'Unassigned', region: t.region || '', at: {}, lost: null}; deals.push(d); }
+    (d.trials = d.trials || []).push(t);
+  });
+  deals.forEach(d => {
+    if (!d.trials) return;
+    d.trials.forEach(t => {
+      const a = rpDate(t.addedAt);                      // trial agreed
+      if (a && (!d.at.trials || a < d.at.trials)) d.at.trials = a;
+      if (t.status === 'Won') { const w = rpDate(t.closedAt); if (w && (!d.at.onboarding || w < d.at.onboarding)) d.at.onboarding = w; }
+    });
+    if (d.at.onboarding && (!d.at.trials || d.at.trials > d.at.onboarding)) d.at.trials = d.at.onboarding;
+    if (!d.at.onboarding && d.trials.every(t => t.status === 'Lost')) {
+      const last = d.trials.map(t => rpDate(t.closedAt)).filter(Boolean).sort().pop();
+      if (last) d.lost = {stage: 'trials', date: last};
+    }
+  });
+  return deals;
+}
+
+function rpStats(deals, periods) {
+  const S = {};
+  periods.forEach(p => S[p] = {in: {}, adv: {}, lost: {}, dur: {}, cycle: []});
+  const ok = ds => !!ds && ds >= REPORT_START;
+  const tIdx = RP_STAGES.indexOf('trials');
+  deals.forEach(d => {
+    RP_STAGES.forEach((s, i) => {
+      const ds = d.at[s]; if (!ok(ds)) return;
+      const P = S[rpKey(ds)]; if (!P) return;
+      P.in[s] = (P.in[s] || 0) + 1;
+      // A trial with no contact behind it never sat in Discovery, so it is not a Discovery move
+      if (i > 0 && (d.kind === 'contact' || i > tIdx)) {
+        const prev = RP_STAGES[i - 1];
+        P.adv[prev] = (P.adv[prev] || 0) + 1;
+        if (ok(d.at[prev])) { const days = rpDay(ds) - rpDay(d.at[prev]); if (days >= 0) (P.dur[prev] = P.dur[prev] || []).push(days); }
+      }
+    });
+    if (d.lost && ok(d.lost.date)) { const P = S[rpKey(d.lost.date)]; if (P) P.lost[d.lost.stage] = (P.lost[d.lost.stage] || 0) + 1; }
+    if (ok(d.at.outreach) && ok(d.at.onboarding)) {
+      const P = S[rpKey(d.at.onboarding)], days = rpDay(d.at.onboarding) - rpDay(d.at.outreach);
+      if (P && days >= 0) P.cycle.push(days);
+    }
+  });
+  return S;
+}
+
+function rpTicks(max) {
+  const steps = []; for (let p = 1; p <= 1e6; p *= 10) steps.push(p, 2 * p, 5 * p);
+  const step = steps.find(s => Math.ceil(max / s) <= 4) || 1;
+  const top = Math.max(step, Math.ceil(max / step) * step);
+  const out = []; for (let v = 0; v <= top; v += step) out.push(v);
+  return out;
+}
+
+// Line chart with a crosshair tooltip. Values that are null leave a gap.
+function rpLineChart(id, labels, series, sel, fmt) {
+  const box = document.getElementById(id); if (!box) return;
+  const W = Math.max(280, Math.round(box.clientWidth || 640)), H = 230, L = 40, R = 16, T = 12, B = 28;
+  const n = labels.length, pw = W - L - R, ph = H - T - B;
+  const vals = series.flatMap(s => s.values).filter(v => v != null);
+  const ticks = rpTicks(Math.max(0, ...vals)), top = ticks[ticks.length - 1];
+  const x = i => L + (n === 1 ? pw / 2 : i * pw / (n - 1));
+  const y = v => T + ph - v / top * ph;
+  let svg = '';
+  ticks.forEach(t => {
+    svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="#eeece8"/>`
+      + `<text x="${L - 8}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="#6b7280">${t}${fmt.unit || ''}</text>`;
+  });
+  const every = Math.max(1, Math.ceil(n * 58 / pw));
+  labels.forEach((lb, i) => { if (i % every === 0) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#6b7280">${esc(lb)}</text>`; });
+  if (sel >= 0) svg += `<line x1="${x(sel)}" x2="${x(sel)}" y1="${T}" y2="${T + ph}" stroke="#9ca3af" stroke-dasharray="4 3"/>`;
+  svg += `<line class="rp-xh" x1="0" x2="0" y1="${T}" y2="${T + ph}" stroke="#6b7280" visibility="hidden"/>`;
+  series.forEach(s => {
+    let d = '', pen = false;
+    s.values.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); pen = true; });
+    if (d) svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s.values.forEach((v, i) => { if (v != null) svg += `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="4" fill="${s.color}" stroke="#fff" stroke-width="2"/>`; });
+  });
+  svg += `<rect class="rp-hit" x="${L - 10}" y="${T}" width="${pw + 20}" height="${ph}" fill="transparent"/>`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(fmt.aria)}">${svg}</svg><div class="rp-tip" hidden></div>`;
+  const el = box.querySelector('svg'), tip = box.querySelector('.rp-tip'), xh = box.querySelector('.rp-xh'), hit = box.querySelector('.rp-hit');
+  const show = ev => {
+    const r = el.getBoundingClientRect(), sx = (ev.clientX - r.left) * W / r.width;
+    const i = n === 1 ? 0 : Math.max(0, Math.min(n - 1, Math.round((sx - L) / pw * (n - 1))));
+    xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.setAttribute('visibility', 'visible');
+    const head = document.createElement('div'); head.className = 't'; head.textContent = fmt.title(i);
+    tip.replaceChildren(head);
+    series.forEach(s => {
+      const row = document.createElement('div'); row.className = 'r';
+      const key = document.createElement('i'); key.style.background = s.color;
+      const b = document.createElement('b'); b.textContent = fmt.value(s.values[i], i);
+      const lb = document.createElement('span'); lb.textContent = s.label;
+      row.append(key, b, lb); tip.append(row);
+    });
+    tip.hidden = false;
+    const px = x(i) * r.width / W;
+    let left = px + 14; if (left + tip.offsetWidth > box.clientWidth) left = px - 14 - tip.offsetWidth;
+    tip.style.left = Math.max(0, left) + 'px'; tip.style.top = '4px';
+  };
+  hit.addEventListener('pointermove', show);
+  hit.addEventListener('pointerdown', show);
+  hit.addEventListener('pointerleave', () => { tip.hidden = true; xh.setAttribute('visibility', 'hidden'); });
+}
+
+function setReportGran(g) { if (RP.gran !== g) { RP.gran = g; RP.period = ''; } renderReport(); }
+function setReportPeriod(p) { RP.period = p; renderReport(); }
+function setReportPerson(p) { RP.person = p; renderReport(); }
+
+function renderReport() {
+  const el = document.getElementById('report-body'); if (!el) return;
+  const all = rpDeals().filter(d => activeRegion === 'all' || d.region === activeRegion);
+  const people = new Map();
+  all.forEach(d => { const k = d.who.toLowerCase(); if (!people.has(k)) people.set(k, d.who); });
+  if (RP.person && !people.has(RP.person)) RP.person = '';
+  const deals = RP.person ? all.filter(d => d.who.toLowerCase() === RP.person) : all;
+  const periods = rpPeriods();
+  if (!periods.includes(RP.period)) RP.period = periods.length > 1 ? periods[periods.length - 2] : periods[0];
+  const si = periods.indexOf(RP.period);
+  const U = RP.gran === 'month' ? 'month' : 'week';
+
+  // controls
+  document.querySelectorAll('#rp-gran button').forEach(b => { const on = b.dataset.v === RP.gran; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  document.getElementById('rp-period').innerHTML = periods.slice().reverse().map(p => `<option value="${p}" ${p === RP.period ? 'selected' : ''}>${esc((RP.gran === 'month' ? '' : 'Week of ') + rpLabel(p, true) + rpPartial(p))}</option>`).join('');
+  document.getElementById('rp-person').innerHTML = '<option value="">Everyone</option>' + [...people].sort((a, b) => a[1].localeCompare(b[1])).map(([k, v]) => `<option value="${esc(k)}" ${k === RP.person ? 'selected' : ''}>${esc(v)}</option>`).join('');
+  const pill = document.getElementById('report-region-pill');
+  if (pill) pill.textContent = activeRegion === 'all' ? 'All regions' : displayRegion(activeRegion);
+
+  const S = rpStats(deals, periods), sel = S[RP.period], prev = si > 0 ? S[periods[si - 1]] : null;
+  const tot = {adv: {}, lost: {}, dur: {}};
+  periods.forEach(p => RP_STAGES.forEach(s => {
+    tot.adv[s] = (tot.adv[s] || 0) + (S[p].adv[s] || 0);
+    tot.lost[s] = (tot.lost[s] || 0) + (S[p].lost[s] || 0);
+    tot.dur[s] = (tot.dur[s] || []).concat(S[p].dur[s] || []);
+  }));
+  const allCycles = periods.flatMap(p => S[p].cycle);
+  const steps = RP_STAGES.slice(0, -1).map((s, i) => [s, RP_STAGES[i + 1]]);
+  const L = s => STAGE_LABELS[s] || s;
+  const stepName = ([a, b]) => `${L(a)} → ${L(b)}`;
+  const conv = (a, l) => a + l ? a / (a + l) : null;
+  const fp = v => v == null ? '–' : (v * 100).toFixed(1) + '%';
+  const mean = a => a && a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+  const fd = v => v == null ? '–' : v.toFixed(1);
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  // flag a step only when it is clearly off its average and enough deals were decided
+  const flag = (c, avg, decided) => c == null || avg == null || decided < 3 ? '' : c <= avg - 0.05 ? 'rp-down' : c >= avg + 0.05 ? 'rp-up' : '';
+  const stepRows = steps.map(st => {
+    const [a] = st, adv = sel.adv[a] || 0, lost = sel.lost[a] || 0;
+    const c = conv(adv, lost), avg = conv(tot.adv[a] || 0, tot.lost[a] || 0);
+    const pc = prev ? conv(prev.adv[a] || 0, prev.lost[a] || 0) : null;
+    return {st, adv, lost, c, avg, pc, cls: flag(c, avg, adv + lost)};
+  });
+
+  // headline
+  const partial = rpPartial(RP.period).includes('so far');
+  const when = RP.gran === 'month' ? `In ${rpLabel(RP.period, true)}${partial ? '' : rpPartial(RP.period)}` : `In the week of ${rpLabel(RP.period, true)}`;
+  const inOut = sel.in.outreach || 0, inOnb = sel.in.onboarding || 0;
+  let lede = `${when}${partial ? ' so far' : ''}, <b>${inOut}</b> new ${inOut === 1 ? 'lead' : 'leads'} entered Outreach and <b>${inOnb}</b> ${inOnb === 1 ? 'deal' : 'deals'} reached Onboarding.`;
+  const decided = stepRows.filter(r => r.c != null && r.avg != null);
+  if (decided.length) {
+    const worst = decided.slice().sort((p, q) => (p.c - p.avg) - (q.c - q.avg))[0];
+    lede += worst.c < worst.avg
+      ? ` The weakest step was <b>${stepName(worst.st)}</b>, converting <b>${fp(worst.c)}</b> of decided deals against its average of <b>${fp(worst.avg)}</b> across all ${U}s shown.`
+      : ` Every step with a decision this ${U} converted at or above its average.`;
+  } else lede += ` No deals moved on or were lost at any step this ${U}, so there is no conversion to compare yet.`;
+
+  // movement cards
+  const cards = RP_STAGES.map(s => {
+    const v = sel.in[s] || 0;
+    let d;
+    if (!prev) d = `<span>First ${U} of data</span>`;
+    else {
+      const pv = prev.in[s] || 0;
+      if (v === pv) d = `<span>No change vs prior ${U}</span>`;
+      else if (!pv) d = `<span class="rp-up">▲ up from 0 vs prior ${U}</span>`;
+      else { const ch = (v - pv) / pv * 100; d = `<span class="${ch > 0 ? 'rp-up' : 'rp-down'}">${ch > 0 ? '▲' : '▼'} ${Math.abs(ch).toFixed(1)}% vs prior ${U}</span>`; }
+    }
+    return `<div class="rp-card"><div class="k">${L(s)}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
+  }).join('');
+
+  // funnel
+  const fmax = Math.max(1, ...RP_STAGES.map(s => sel.in[s] || 0));
+  const funnel = RP_STAGES.map((s, i) => {
+    const v = sel.in[s] || 0;
+    let row = `<div class="rp-fn-row"><div class="lbl">${L(s)}</div><div class="rp-fn-track"><div class="rp-fn-bar" style="width:${v ? Math.max(1, v / fmax * 100) : 0}%"></div></div><div class="num">${v}</div></div>`;
+    if (i < steps.length) {
+      const r = stepRows[i];
+      const note = r.c == null ? 'no deals decided' : `<span class="${r.cls}">${fp(r.c)}</span> advanced${r.cls === 'rp-down' ? ' <span class="rp-down">(below average)</span>' : r.cls === 'rp-up' ? ' <span class="rp-up">(above average)</span>' : ''}`;
+      row += `<div class="rp-fn-step">↓ ${note}</div>`;
+    }
+    return row;
+  }).join('');
+
+  const convTable = `<div class="rp-scroll"><table class="rp-table"><thead><tr><th>Step</th><th>Advanced</th><th>Lost</th><th>Conversion</th><th>Prior ${U}</th><th>Average</th></tr></thead><tbody>${
+    stepRows.map(r => `<tr><td>${stepName(r.st)}</td><td>${r.adv}</td><td>${r.lost}</td><td class="${r.cls}">${fp(r.c)}</td><td>${fp(r.pc)}</td><td>${fp(r.avg)}</td></tr>`).join('')}</tbody></table></div>`;
+
+  const durRows = steps.map(([a, b]) => {
+    const ds = sel.dur[a] || [], m = mean(ds), avg = mean(tot.dur[a]);
+    const slow = m != null && avg != null && ds.length >= 2 && m > avg * 1.25;
+    return `<tr><td>${L(a)} → ${L(b)}</td><td>${ds.length}</td><td class="${slow ? 'rp-down' : ''}">${fd(m)}</td><td>${fd(avg)}</td></tr>`;
+  }).join('') + `<tr><td>Outreach → Onboarding (full cycle)</td><td>${sel.cycle.length}</td><td>${fd(mean(sel.cycle))}</td><td>${fd(mean(allCycles))}</td></tr>`;
+
+  const moveTable = `<div class="rp-scroll"><table class="rp-table"><thead><tr><th>${RP.gran === 'month' ? 'Month' : 'Week of'}</th>${RP_STAGES.map(s => `<th>${L(s)}</th>`).join('')}</tr></thead><tbody>${
+    periods.map(p => `<tr><td>${esc(rpLabel(p, true) + rpPartial(p))}</td>${RP_STAGES.map(s => `<td>${S[p].in[s] || 0}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+  const hasCycle = allCycles.length > 0;
+  const who = RP.person ? people.get(RP.person) : '';
+  const Uc = U[0].toUpperCase() + U.slice(1);
+
+  el.innerHTML = `
+    <p class="rp-lede">${lede}</p>
+    ${who ? `<p class="rp-sub" style="margin:-6px 0 0">Showing deals created by <b>${esc(who)}</b>.</p>` : ''}
+    <section>
+      <h2 class="rp-h">Movement this ${U}</h2>
+      <p class="rp-sub">Deals entering each stage in the selected ${U}, against the ${U} before.</p>
+      <div class="rp-cards">${cards}</div>
+    </section>
+    <section class="rp-panel">
+      <h3>Funnel and stage-to-stage conversion</h3>
+      <p class="rp-sub">Bars: deals entering each stage this ${U}. Between bars: share of deals that left the stage this ${U} by moving forward rather than being lost.</p>
+      ${funnel}
+    </section>
+    <section class="rp-panel">
+      <h3>Conversion by step</h3>
+      <p class="rp-sub">Selected ${U}, the ${U} before, and the average across every ${U} shown.</p>
+      ${convTable}
+    </section>
+    <section class="rp-panel">
+      <h3>${Uc}ly movement by stage</h3>
+      <p class="rp-sub">Deals entering each stage, ${U} by ${U}. The dashed line marks the selected ${U}.</p>
+      <div class="rp-legend">${RP_STAGES.map(s => `<span><i style="background:${RP_COLORS[s]}"></i>${L(s)}</span>`).join('')}</div>
+      <div class="rp-chart" id="rp-move-chart"></div>
+      <details class="rp-details"><summary>${Uc}-by-${U} table</summary>${moveTable}</details>
+    </section>
+    <section class="rp-panel">
+      <h3>Funnel velocity: Outreach to Onboarding</h3>
+      <p class="rp-sub">Average days from first outreach to onboarding, for deals onboarded each ${U}.</p>
+      ${hasCycle ? '<div class="rp-chart" id="rp-velocity-chart"></div>' : `<div class="rp-empty">No deal has gone all the way from Outreach to Onboarding since ${fmtShort(REPORT_START)} yet${who ? ' for ' + esc(who) : ''}. This fills in as deals added since then are won.</div>`}
+    </section>
+    <section class="rp-panel">
+      <h3>Days spent at each step</h3>
+      <p class="rp-sub">Deals that completed the step in the selected ${U}, against the average across every ${U} shown.</p>
+      <div class="rp-scroll"><table class="rp-table"><thead><tr><th>Step</th><th>Deals</th><th>Avg days</th><th>Average days</th></tr></thead><tbody>${durRows}</tbody></table></div>
+    </section>
+    <details class="rp-details rp-defs"><summary>How the stages and metrics are defined</summary>
+      <ul>
+        <li>Each deal is credited to the person who created the contact. Contacts added before this report existed use the Owner field instead, because the tracker did not record who created them. A trial with no linked contact is credited to whoever created the trial, or its owner.</li>
+        <li>Stage dates come from each contact's stage history. The tracker has recorded these reliably since ${fmtDate(REPORT_START)}, so nothing earlier is counted.</li>
+        <li>A deal enters a stage the first time it reaches it. A lead added straight into a later stage, or moved past a stage, counts as passing through the skipped stages on the same day. Trial counts from the day the trial is agreed, and Onboarding from the day the trial is marked Won.</li>
+        <li>Conversion is the share of deals that left a stage in the period by moving forward rather than being lost. Before Trial, lost means Mark as lost on the lead. At Trial, it means the trial outcome was Lost. A reopened lead no longer counts as lost.</li>
+        <li>Average adds up every ${U} shown. A step is flagged above or below average when it is at least 5 points away and at least 3 deals were decided.</li>
+        <li>Days are calendar days between entering one stage and entering the next. Only deals whose dates both fall on or after ${fmtShort(REPORT_START)} are timed.</li>
+        <li>Deleted contacts drop out of the report, so use Mark as lost for leads that went nowhere. The region filter in the sidebar applies here too.</li>
+      </ul>
+    </details>
+    <p class="rp-foot">Data as of ${new Date().toLocaleString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'})}</p>`;
+
+  const short = periods.map(p => rpLabel(p, false));
+  const full = i => (RP.gran === 'month' ? '' : 'Week of ') + rpLabel(periods[i], true) + rpPartial(periods[i]);
+  rpLineChart('rp-move-chart', short, RP_STAGES.map(s => ({label: L(s), color: RP_COLORS[s], values: periods.map(p => S[p].in[s] || 0)})), si,
+    {aria: `Deals entering each stage, ${U} by ${U}`, title: full, value: v => String(v)});
+  if (hasCycle) {
+    rpLineChart('rp-velocity-chart', short, [{label: '', color: RP_COLORS.outreach, values: periods.map(p => mean(S[p].cycle))}], si,
+      {aria: 'Average days from first outreach to onboarding', unit: 'd', title: full,
+       value: (v, i) => v == null ? 'No deals onboarded' : `${v.toFixed(1)} days on average, ${plural(S[periods[i]].cycle.length, 'deal')}`});
+  }
+}
+let rpResizeTimer = null;
+window.addEventListener('resize', () => {
+  if (currentPage !== 'report') return;
+  clearTimeout(rpResizeTimer); rpResizeTimer = setTimeout(renderReport, 150);
+});
+
 function renderDashboard() {
   const el = document.getElementById('page-dashboard');
   if (!el) return;
@@ -6439,10 +6986,10 @@ function attentionItems() {
     if (ph === 'Active') { const l = trialDaysLeft(t); if (l >= 0 && l <= 7) items.push({sev:1, ic:'clock', when:trialEnd(t), text:`${b} trial ends ${l === 0 ? 'today' : 'in ' + l + ' day' + (l === 1 ? '' : 's')}`, open:`openTrialDrawer('${id}')`}); }
     if (isOpenTrial(t) && !t.nextAction && ph !== 'Decision due') items.push({sev:0, ic:'arrow', when:'9999', text:`${b} has no next step set`, open:`openTrialDrawer('${id}')`});
   });
-  DB.contacts.filter(c => c.followUpDate && !c.frozen && c.followUpDate <= td && inRegion(c)).forEach(c => {
+  DB.contacts.filter(c => c.followUpDate && !c.frozen && !c.lost && c.followUpDate <= td && inRegion(c)).forEach(c => {
     items.push({sev:c.followUpDate < td ? 2 : 1, ic:'bell', when:c.followUpDate, text:`Follow up with <b>${esc(c.contact || c.brand)}</b>${c.contact ? ' at ' + esc(c.brand) : ''}`, sub:c.followUpDate < td ? `was due ${fmtShort(c.followUpDate)}` : 'due today', open:`openEditContact(${Number(c.id)})`});
   });
-  const overdueOut = DB.contacts.filter(c => { if (c.stage !== 'outreach' || c.frozen || !inRegion(c)) return false; const d = lastMsgDate(c); return c.messages > 0 && d && daysSince(d) >= 14; }).length;
+  const overdueOut = DB.contacts.filter(c => { if (c.stage !== 'outreach' || c.frozen || c.lost || !inRegion(c)) return false; const d = lastMsgDate(c); return c.messages > 0 && d && daysSince(d) >= 14; }).length;
   if (overdueOut) items.push({sev:1, ic:'send', when:'9998', text:`${overdueOut} outreach contact${overdueOut > 1 ? 's have' : ' has'} had no reply in 14+ days`, open:`navigate('followups')`, act:`navigate('followups')`, actLabel:'Open follow ups'});
   const invOver = (DB.invoices || []).filter(i => getInvStatus(i) === 'overdue').length;
   if (invOver) items.push({sev:2, ic:'pound', when:'0000', text:`${invOver} invoice${invOver > 1 ? 's are' : ' is'} overdue`, open:`navigate('invoicing')`, act:`navigate('invoicing')`, actLabel:'Open invoicing'});
@@ -6491,6 +7038,7 @@ async function openSettingsModal() {
   document.getElementById('set-me').innerHTML = `<b>${esc(currentUser())}</b> <span class="muted">${esc(Sync.me ? Sync.me.email : '')}</span>`;
   document.getElementById('set-competitors').value = (DB.competitors || []).join(', ');
   document.getElementById('set-lossreasons').value = (DB.lossReasons || []).join('\n');
+  document.getElementById('set-leadlossreasons').value = leadLossReasons().join('\n');
   openModal('settings-modal');
   renderTeamList();
 }
@@ -6537,11 +7085,12 @@ async function removeTeamMember(email) {
 function saveTrialOptions() {
   const comps = val('set-competitors').split(',').map(s => s.trim()).filter(Boolean);
   const reasons = val('set-lossreasons').split('\n').map(s => s.trim()).filter(Boolean);
-  if (!reasons.length) return toast('Add at least one loss reason', 'error');
-  DB.competitors = [...new Set(comps)]; DB.lossReasons = [...new Set(reasons)];
+  const leadReasons = val('set-leadlossreasons').split('\n').map(s => s.trim()).filter(Boolean);
+  if (!reasons.length || !leadReasons.length) return toast('Add at least one loss reason to each list', 'error');
+  DB.competitors = [...new Set(comps)]; DB.lossReasons = [...new Set(reasons)]; DB.leadLossReasons = [...new Set(leadReasons)];
   fillTeamSelects();
   saveToStorage();
-  toast('Trial options saved for the whole team', 'success');
+  toast('Options saved for the whole team', 'success');
 }
 
 // ===================== EXPORT =====================
@@ -6572,7 +7121,7 @@ async function exportWorkbook() {
     const X = await loadXlsx();
     const wb = X.utils.book_new();
     const add = (name, rows) => X.utils.book_append_sheet(wb, X.utils.json_to_sheet(rows.length ? rows : [{'(empty)':''}]), name);
-    add('Contacts', DB.contacts.map(c => ({ID:c.id, Brand:c.brand, Contact:c.contact, Role:c.role, Stage:STAGE_LABELS[c.stage] || c.stage, Region:c.region, Sector:c.sector, Owner:c.owner, LinkedIn:c.linkedin, Messages:c.messages, 'Last message':lastMsgDate(c) || '', 'Follow up':c.followUpDate || '', Frozen:c.frozen ? 'Yes' : '', Notes:c.notes || ''})));
+    add('Contacts', DB.contacts.map(c => ({ID:c.id, Brand:c.brand, Contact:c.contact, Role:c.role, Stage:STAGE_LABELS[c.stage] || c.stage, Region:c.region, Sector:c.sector, Owner:c.owner, LinkedIn:c.linkedin, Messages:c.messages, 'Last message':lastMsgDate(c) || '', 'Follow up':c.followUpDate || '', Frozen:c.frozen ? 'Yes' : '', Lost:c.lost ? 'Yes' : '', 'Lost reason':c.lost ? (c.lostReason || '') : '', 'Created by':c.createdBy || '', Notes:c.notes || ''})));
     add('Trials', trialExportRows(DB.trials));
     const res = [], tl = [];
     DB.trials.forEach(t => {
@@ -7238,10 +7787,11 @@ document.addEventListener('DOMContentLoaded', boot);
         <p class="hint">Dispute team logins only ever see their own trials: brand, status, dates and progress. No contacts, notes, sales figures or outcomes.</p>
       </section>
       <section>
-        <h4>Trial options <span class="muted small">Shared with the whole team</span></h4>
+        <h4>Trial and lead options <span class="muted small">Shared with the whole team</span></h4>
         <div class="form-group"><label>Dispute teams (comma separated)</label><input id="set-competitors"></div>
         <div class="dr-row wrap"><span class="muted small">Rename a team everywhere:</span><select id="set-rename-from"></select><input id="set-rename-to" placeholder="New name"><button class="btn btn-sm btn-secondary" onclick="renameDisputeTeam()">Rename</button></div>
         <div class="form-group" style="margin-top:10px"><label>Reasons a trial is lost (one per line)</label><textarea id="set-lossreasons" rows="6"></textarea></div>
+        <div class="form-group"><label>Reasons a lead is lost before a trial (one per line)</label><textarea id="set-leadlossreasons" rows="6"></textarea></div>
         <div class="dr-row end"><button class="btn btn-sm btn-primary" onclick="saveTrialOptions()">Save options</button></div>
       </section>
       <section>
